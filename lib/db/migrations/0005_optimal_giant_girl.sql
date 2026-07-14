@@ -1,0 +1,2 @@
+ALTER TABLE "cve_references" ADD COLUMN "tags" jsonb DEFAULT '[]'::jsonb NOT NULL;--> statement-breakpoint
+CREATE UNIQUE INDEX "cve_references_cve_id_url_unique" ON "cve_references" USING btree ("cve_id","url");

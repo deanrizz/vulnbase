@@ -1,0 +1,1 @@
+ALTER TABLE "writeups" ADD COLUMN "content_source" text DEFAULT 'none' NOT NULL;

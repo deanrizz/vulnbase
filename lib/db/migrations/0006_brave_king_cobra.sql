@@ -1,0 +1,1 @@
+ALTER TABLE "cves" ADD COLUMN "cpe_ranges" jsonb DEFAULT '[]'::jsonb NOT NULL;

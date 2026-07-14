@@ -1,0 +1,22 @@
+services:
+  db:
+    image: postgres:16-alpine
+    restart: unless-stopped
+    environment:
+      POSTGRES_USER: vulnbase
+      # Read from .env (docker compose loads it automatically) — the actual
+      # password lives in exactly one place, not duplicated here. Only
+      # applied when the data volume is first created; to rotate it on an
+      # existing setup, also run on the running container:
+      #   docker compose exec db psql -U vulnbase -d vulnbase \
+      #     -c "ALTER ROLE vulnbase WITH PASSWORD '<new password>';"
+      # then update POSTGRES_PASSWORD/DATABASE_URL in .env to match.
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD}
+      POSTGRES_DB: vulnbase
+    ports:
+      - "5432:5432"
+    volumes:
+      - vulnbase_pgdata:/var/lib/postgresql/data
+
+volumes:
+  vulnbase_pgdata:

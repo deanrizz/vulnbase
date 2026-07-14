@@ -1,0 +1,1 @@
+CREATE UNIQUE INDEX "writeups_url_unique" ON "writeups" USING btree ("url");
