@@ -21,30 +21,11 @@ services:
     volumes:
       - vulnbase_pgdata:/var/lib/postgresql/data
 
-  # The app itself runs natively (npm run build && pm2 start) — only db and
-  # this reverse proxy run in Docker. Simpler and faster to iterate on than
-  # containerizing the app too (no image build step, no bundling Chromium
-  # into an image, .env is just a real file instead of build-time
-  # placeholders — see the deploy guide for the fuller tradeoff).
-  caddy:
-    image: caddy:2-alpine
-    restart: unless-stopped
-    environment:
-      DOMAIN: ${DOMAIN:-localhost}
-    ports:
-      - "80:80"
-      - "443:443"
-    volumes:
-      - ./Caddyfile:/etc/caddy/Caddyfile:ro
-      - caddy_data:/data
-      - caddy_config:/config
-    extra_hosts:
-      # The app isn't in this Docker network — it's the host's own
-      # localhost:3000. host-gateway resolves to the host from inside the
-      # container on Linux (Docker Desktop already does this by default).
-      - "host.docker.internal:host-gateway"
+# The app itself runs natively (npm run build && pm2 start), not in Docker —
+# see the deploy guide for the tradeoff. No reverse proxy / TLS here either:
+# this VM has no public IP, reached only over an SSH tunnel, so there's no
+# public domain for Let's Encrypt to validate against and no exposed port
+# for a certificate to protect in the first place.
 
 volumes:
   vulnbase_pgdata:
-  caddy_data:
-  caddy_config:
