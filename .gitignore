@@ -46,6 +46,9 @@ mcp/.venv
 mcp/__pycache__
 mcp/cache.sqlite3
 
+# claude code harness state
+.claude/
+
 # local dev runtime output / scratch scripts
 dev-server.log
 /scratch_*
